@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>How Flex Plans - Workshop Diagram</title>
 <style>
   @font-face {
@@ -33,6 +34,8 @@
     src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164bf_Aspekta-700.woff2") format("woff2");
   }
 
+  * { box-sizing: border-box; }
+
   body {
     margin: 0;
     padding: 24px;
@@ -40,22 +43,72 @@
     background: #F4F6F3;
     color: #10100F;
   }
-  .canvas {
+
+  .page {
     max-width: 1480px;
     margin: 0 auto;
+  }
+
+  .mobile-hint {
+    display: none;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: #FFFBEA;
+    border: 1px solid #E6CC4F;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #7A5D0D;
+  }
+  .mobile-hint b { color: #574037; }
+
+  .canvas-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+  }
+
+  .canvas {
     background: #ffffff;
     border-radius: 12px;
     box-shadow: 0 2px 16px rgba(36, 49, 35, 0.08);
     padding: 20px;
     border: 1px solid #E5EAE1;
+    min-width: 1480px;
   }
-  svg { width: 100%; height: auto; display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
   text { font-family: inherit; }
+
+  /* Tablet / narrow desktop */
+  @media (max-width: 1200px) {
+    body { padding: 16px; }
+  }
+
+  /* Phones */
+  @media (max-width: 768px) {
+    body { padding: 8px; background: #ffffff; }
+    .mobile-hint { display: block; }
+    .canvas {
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(36, 49, 35, 0.08);
+    }
+  }
 </style>
 </head>
 <body>
-<div class="canvas">
-<svg viewBox="0 0 1480 1110" xmlns="http://www.w3.org/2000/svg">
+<div class="page">
+  <div class="mobile-hint">
+    <b>📱 On a phone?</b> The diagram is wider than your screen. <b>Pinch to zoom</b>, or <b>swipe left/right</b> to scroll through it. <b>Rotate to landscape</b> for the best view.
+  </div>
+  <div class="canvas-scroll">
+    <div class="canvas">
+<svg viewBox="0 0 1480 1530" xmlns="http://www.w3.org/2000/svg">
 
   <defs>
     <linearGradient id="laterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -66,31 +119,43 @@
       <stop offset="0%" stop-color="#598BD8" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#598BD8" stop-opacity="0.55"/>
     </linearGradient>
+    <marker id="arrowCascade" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8C5C49"/>
+    </marker>
   </defs>
 
   <!-- ============ TITLE ============ -->
   <text x="40" y="48" font-size="28" font-weight="700" fill="#10100F" letter-spacing="-0.5">How we plan at Flex</text>
-  <text x="40" y="76" font-size="13" fill="#574037">Each bar shows how far ahead we can articulate work, at decreasing detail. All bars start at today.</text>
+  <text x="40" y="76" font-size="13" fill="#574037">An <tspan font-weight="700">OKR tree</tspan>. Each level's Key Results become the next level's Objectives. Detail decreases as horizon extends.</text>
   <text x="40" y="96" font-size="13" font-style="italic" fill="#8C5C49"><tspan font-weight="600" fill="#FF4E4E">Today's test:</tspan> does this give every team enough forward visibility, and is it light-touch enough to sustain?</text>
 
-  <!-- ============ DETAIL LEGEND (top right) ============ -->
-  <g transform="translate(1170, 28)">
-    <rect x="0" y="0" width="270" height="92" fill="#F9F6F3" stroke="#CDBAA4" rx="6"/>
-    <text x="12" y="18" font-size="9" font-weight="700" fill="#835D4B" letter-spacing="0.5">DETAIL DECREASES WITH HORIZON</text>
+  <!-- ============ DETAIL + OKR CASCADE LEGEND (top right) ============ -->
+  <g transform="translate(1170, 24)">
+    <rect x="0" y="0" width="270" height="120" fill="#F9F6F3" stroke="#CDBAA4" rx="6"/>
+    <text x="12" y="16" font-size="9" font-weight="700" fill="#835D4B" letter-spacing="0.3">DETAIL / CONFIDENCE BY HORIZON</text>
 
-    <text x="12" y="38" font-size="11" font-weight="600" fill="#10100F">NOW</text>
-    <rect x="54" y="29" width="90" height="10" fill="#5A7554" rx="2"/>
-    <text x="152" y="38" font-size="10" fill="#574037">Detailed · in Jira</text>
+    <!-- LATER row (least detailed) -->
+    <text x="12" y="34" font-size="10" font-weight="700" fill="#10100F">LATER</text>
+    <rect x="50" y="26" width="25" height="9" fill="#AA8365" rx="2"/>
+    <rect x="75" y="26" width="75" height="9" fill="#AA8365" opacity="0.35" rx="2"/>
+    <text x="160" y="34" font-size="9" fill="#574037">Business O + KR</text>
 
-    <text x="12" y="58" font-size="11" font-weight="600" fill="#10100F">NEXT</text>
-    <rect x="54" y="49" width="45" height="10" fill="#598BD8" rx="2"/>
-    <rect x="99" y="49" width="45" height="10" fill="#598BD8" opacity="0.55" rx="2"/>
-    <text x="152" y="58" font-size="10" fill="#574037">Objective-level</text>
+    <text x="50" y="48" font-size="8" font-style="italic" fill="#8C5C49">↓ KR → O</text>
 
-    <text x="12" y="78" font-size="11" font-weight="600" fill="#10100F">LATER</text>
-    <rect x="54" y="69" width="22" height="10" fill="#AA8365" rx="2"/>
-    <rect x="76" y="69" width="68" height="10" fill="#AA8365" opacity="0.45" rx="2"/>
-    <text x="152" y="78" font-size="10" fill="#574037">Goal-level</text>
+    <!-- NEXT row -->
+    <text x="12" y="62" font-size="10" font-weight="700" fill="#10100F">NEXT</text>
+    <rect x="50" y="54" width="55" height="9" fill="#598BD8" rx="2"/>
+    <rect x="105" y="54" width="45" height="9" fill="#598BD8" opacity="0.35" rx="2"/>
+    <text x="160" y="62" font-size="9" fill="#574037">Product O + KR</text>
+
+    <text x="50" y="76" font-size="8" font-style="italic" fill="#8C5C49">↓ KR → 1+ Initiatives</text>
+
+    <!-- NOW row (most detailed) -->
+    <text x="12" y="90" font-size="10" font-weight="700" fill="#10100F">NOW</text>
+    <rect x="50" y="82" width="100" height="9" fill="#5A7554" rx="2"/>
+    <text x="160" y="90" font-size="9" fill="#574037">Initiatives · Jira</text>
+
+    <text x="12" y="110" font-size="9" font-style="italic" fill="#8C5C49">Less confidence / commitment further out.</text>
   </g>
 
   <!-- ============ TIMELINE AXIS ============ -->
@@ -128,68 +193,78 @@
     <rect x="40" y="0" width="1410" height="160" fill="#F9F6F3" stroke="#EEE8DF" rx="8"/>
 
     <text x="58" y="32" font-size="15" font-weight="700" fill="#10100F">LATER</text>
-    <text x="58" y="52" font-size="12" fill="#835D4B">Business goals + opportunities</text>
+    <text x="58" y="52" font-size="12" fill="#835D4B">Business Os + KRs</text>
     <text x="58" y="68" font-size="10" font-style="italic" fill="#AA8365">12-month horizon</text>
 
     <!-- single bar: today (315) → today+12mo (1235) -->
     <rect x="315" y="26" width="920" height="40" fill="url(#laterGrad)" rx="6"/>
-    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Stack-ranked outcome-focused business goals + supporting business opportunities</text>
+    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Flex Business Objectives + Key Results · stack-ranked</text>
 
     <!-- caption below bar -->
-    <text x="315" y="82" font-size="10" font-style="italic" fill="#AA8365">12 months ahead · SLT-maintained · the strategic backdrop</text>
+    <text x="315" y="82" font-size="10" font-style="italic" fill="#AA8365">12 months ahead · low confidence at distance is fine</text>
 
     <!-- annotations -->
-    <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Flex SLT (Michael, David, Sarah) + exec</text>
+    <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Flex SLT (Michael, David, Sarah) + exec · <tspan font-weight="700" fill="#598BD8">KRs co-defined with PM + EM + TL</tspan></text>
     <text x="335" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Refresh:</tspan> Quarterly · plus event-driven (client win/loss, exec target shift, major market events)</text>
-    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> RICE-scored stack rank · with supporting opportunities under each goal</text>
+    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Objectives + candidate Key Results · RICE-scored stack rank</text>
 
     <text x="920" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Audience:</tspan> Flex product + tech leads</text>
     <text x="920" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Destination:</tspan> <tspan fill="#AA8365" font-style="italic">[TBD]</tspan></text>
   </g>
+
+  <!-- cascade marker: LATER KR → NEXT Objective -->
+  <text x="335" y="412" font-size="10" font-style="italic" fill="#574037">
+    <tspan font-weight="700" fill="#AA8365">↓ Each LATER Key Result</tspan> becomes a <tspan font-weight="700" fill="#598BD8">NEXT Objective</tspan>
+  </text>
 
   <!-- ============ LANE: NEXT ============ -->
   <g transform="translate(0, 420)">
     <rect x="40" y="0" width="1410" height="160" fill="#F2F6FC" stroke="#E1EBF8" rx="8"/>
 
     <text x="58" y="32" font-size="15" font-weight="700" fill="#10100F">NEXT</text>
-    <text x="58" y="52" font-size="12" fill="#3B5EBA">Product opportunities</text>
+    <text x="58" y="52" font-size="12" fill="#3B5EBA">Product Os + KRs</text>
     <text x="58" y="68" font-size="10" font-style="italic" fill="#4471CC">6-month horizon</text>
 
     <!-- bar: today (315) → today+6mo (775) -->
     <rect x="315" y="26" width="460" height="40" fill="url(#nextGrad)" rx="6"/>
-    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Outcomes &amp; objectives to pursue · 1-6 months</text>
+    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Product Objectives + Key Results · 1-6 months</text>
 
     <!-- caption below bar -->
-    <text x="315" y="82" font-size="10" font-style="italic" fill="#4471CC">What we'll move · not specific solutions · inner 3 months already detail-planned in NOW</text>
+    <text x="315" y="82" font-size="10" font-style="italic" fill="#4471CC">6 months of objectives + measurable KRs · inner 3 months already in NOW</text>
 
     <!-- annotations -->
     <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Team (PM + EM + TL), aligned with Flex SLT</text>
     <text x="335" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Refresh:</tspan> Once per quarter · in the quarter before delivery starts</text>
-    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Title + objective + success condition</text>
+    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Objective + measurable Key Results</text>
 
     <text x="920" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Audience:</tspan> Flex squad</text>
     <text x="920" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Destination:</tspan> <tspan fill="#8C5C49" font-style="italic">[TBD]</tspan></text>
   </g>
+
+  <!-- cascade marker: NEXT KR → NOW Initiative -->
+  <text x="335" y="592" font-size="10" font-style="italic" fill="#574037">
+    <tspan font-weight="700" fill="#598BD8">↓ Each NEXT Key Result</tspan> drives <tspan font-weight="700" fill="#5A7554">one or more NOW Initiatives</tspan>
+  </text>
 
   <!-- ============ LANE: NOW ============ -->
   <g transform="translate(0, 600)">
     <rect x="40" y="0" width="1410" height="160" fill="#F4F6F3" stroke="#E5EAE1" rx="8"/>
 
     <text x="58" y="32" font-size="15" font-weight="700" fill="#10100F">NOW</text>
-    <text x="58" y="52" font-size="12" fill="#445C3F">Active delivery</text>
+    <text x="58" y="52" font-size="12" fill="#445C3F">Initiatives</text>
     <text x="58" y="68" font-size="10" font-style="italic" fill="#5A7554">Rolling 3-month detail</text>
 
     <!-- bar: today (315) → today+3mo (545) -->
     <rect x="315" y="26" width="230" height="40" fill="#5A7554" rx="6"/>
-    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Delivery in flight &amp; queued</text>
+    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Team-level initiatives</text>
 
     <!-- caption below bar -->
-    <text x="315" y="82" font-size="10" font-style="italic" fill="#5A7554">3 months ahead in detail · the rolling window already reaches into Q3</text>
+    <text x="315" y="82" font-size="10" font-style="italic" fill="#5A7554">3 months ahead in detail · already reaches into the next quarter</text>
 
     <!-- annotations -->
     <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Teams</text>
     <text x="335" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Refresh:</tspan> Continuously · initiatives complete, slip, get re-sized, or are re-prioritised</text>
-    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Jira initiatives + epics. Each describes which outcome / needle it moves.</text>
+    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Jira initiatives + epics · each tied to a NEXT Key Result</text>
 
     <text x="920" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Audience:</tspan> Team</text>
     <text x="920" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Destination:</tspan> Jira</text>
@@ -205,28 +280,28 @@
       <rect x="-4" y="0" width="6" height="92" fill="#5A7554" rx="2"/>
       <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Throughout the quarter, the team:</text>
       <text x="14" y="40" font-size="11" font-weight="700" fill="#5A7554">Plans the next quarter in detail</text>
-      <text x="14" y="58" font-size="10" fill="#574037">Refines top NEXT items into Jira initiatives</text>
-      <text x="14" y="74" font-size="10" fill="#574037">+ epics (extending the NOW window).</text>
+      <text x="14" y="58" font-size="10" fill="#574037">Turns top NEXT Key Results into Jira</text>
+      <text x="14" y="74" font-size="10" fill="#574037">initiatives + epics (extending NOW).</text>
       <text x="14" y="92" font-size="10" font-style="italic" fill="#5A7554">No planning industry. No all-hands replanning.</text>
     </g>
 
     <!-- Column 2: NEXT - mid-quarter -->
     <g transform="translate(490, 40)">
       <rect x="-4" y="0" width="6" height="92" fill="#598BD8" rx="2"/>
-      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Mid-quarter, (PM + EM + TL) + SLT:</text>
-      <text x="14" y="40" font-size="11" font-weight="700" fill="#598BD8">Refreshes the product opportunities</text>
-      <text x="14" y="58" font-size="10" fill="#574037">Extends the window by a quarter so NEXT</text>
-      <text x="14" y="74" font-size="10" fill="#574037">always covers the next 6 months.</text>
+      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Mid-quarter, PM + EM + TL:</text>
+      <text x="14" y="40" font-size="11" font-weight="700" fill="#598BD8">Refreshes product Os + KRs</text>
+      <text x="14" y="58" font-size="10" fill="#574037">Extends NEXT by a quarter · always</text>
+      <text x="14" y="74" font-size="10" fill="#574037">covers the next 6 months.</text>
       <text x="14" y="92" font-size="10" font-style="italic" fill="#3B5EBA">Routine refresh, articulation, sharing of objectives.</text>
     </g>
 
     <!-- Column 3: LATER - mid-quarter SLT -->
     <g transform="translate(960, 40)">
       <rect x="-4" y="0" width="6" height="92" fill="#AA8365" rx="2"/>
-      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Mid-quarter, Flex SLT:</text>
-      <text x="14" y="40" font-size="11" font-weight="700" fill="#AA8365">Re-scores goals + top opportunities</text>
-      <text x="14" y="58" font-size="10" fill="#574037">Updates the 12-month RICE stack rank +</text>
-      <text x="14" y="74" font-size="10" fill="#574037">refreshes SLT bets · responds to wins/losses.</text>
+      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Mid-quarter, Flex SLT (with PM + EM + TL):</text>
+      <text x="14" y="40" font-size="11" font-weight="700" fill="#AA8365">Re-scores business Os + KRs</text>
+      <text x="14" y="58" font-size="10" fill="#574037">Updates the 12-month RICE stack rank ·</text>
+      <text x="14" y="74" font-size="10" fill="#574037">refreshes Key Results · responds to events.</text>
       <text x="14" y="92" font-size="10" font-style="italic" fill="#835D4B">Lightweight check-in · feeds next quarter's cascade.</text>
     </g>
   </g>
@@ -253,7 +328,7 @@
     <g transform="translate(520, 0)">
       <rect x="0" y="0" width="460" height="160" fill="#FFFBEA" stroke="#E6CC4F" rx="8"/>
       <text x="18" y="22" font-size="10" font-weight="700" fill="#7A5D0D" letter-spacing="0.5">OPEN QUESTIONS FOR THE ROOM</text>
-      <text x="18" y="42" font-size="11" fill="#10100F">• What info must each level capture? (outcomes, objectives, needle moved…)</text>
+      <text x="18" y="42" font-size="11" fill="#10100F">• What does a good Key Result look like at each level?</text>
       <text x="18" y="58" font-size="11" fill="#10100F">• Who needs access to the roadmap, why, and at what level of detail?</text>
       <text x="18" y="74" font-size="11" fill="#10100F">• Where do Next-level plans live so anyone can find them?</text>
       <text x="18" y="90" font-size="11" fill="#10100F">• What triggers refresh - calendar or event?</text>
@@ -272,14 +347,87 @@
 
       <line x1="18" y1="98" x2="422" y2="98" stroke="#E5EAE1"/>
 
-      <text x="18" y="120" font-size="10" font-style="italic" fill="#8C5C49">Nested visibility horizons.</text>
-      <text x="18" y="136" font-size="10" font-style="italic" fill="#8C5C49">NOW ⊂ NEXT ⊂ LATER. All start at today.</text>
-      <text x="18" y="152" font-size="10" font-style="italic" fill="#8C5C49">Detail decreases outward.</text>
+      <text x="18" y="120" font-size="10" font-style="italic" fill="#8C5C49">See worked example below for a</text>
+      <text x="18" y="136" font-size="10" font-style="italic" fill="#8C5C49">concrete OEM Team OKR tree.</text>
     </g>
 
   </g>
 
+  <!-- ============ WORKED EXAMPLE SECTION ============ -->
+  <g transform="translate(40, 1130)">
+    <rect x="0" y="0" width="1410" height="395" fill="#FFFFFF" stroke="#CAD4C6" rx="8"/>
+    <text x="20" y="22" font-size="10" font-weight="700" fill="#445C3F" letter-spacing="0.6">WORKED EXAMPLE · OEM TEAM OKR TREE (ILLUSTRATIVE)</text>
+    <text x="20" y="38" font-size="10" font-style="italic" fill="#8C5C49">Read left to right. Each LATER Key Result becomes a NEXT Objective. Each NEXT Key Result drives one or more NOW Initiatives.</text>
+
+    <!-- Column headers -->
+    <text x="40" y="60" font-size="11" font-weight="700" fill="#AA8365" letter-spacing="0.4">LATER · Flex Business OKR</text>
+    <text x="500" y="60" font-size="11" font-weight="700" fill="#3B5EBA" letter-spacing="0.4">NEXT · OEM Team Product OKRs</text>
+    <text x="1010" y="60" font-size="11" font-weight="700" fill="#445C3F" letter-spacing="0.4">NOW · Team-level Initiatives</text>
+
+    <!-- LATER · single dark Objective bar above its two KRs -->
+    <rect x="32" y="72" width="430" height="38" fill="#835D4B" rx="4"/>
+    <text x="44" y="97" font-size="13" font-weight="700" fill="#ffffff">Objective: Grow our OEM moat</text>
+
+    <!-- ============ ROW 1 (y = 122 → 244) ============ -->
+
+    <!-- LATER · KR card 1 (light only, no header) -->
+    <rect x="32" y="122" width="430" height="122" fill="#F9F6F3" stroke="#CDBAA4" rx="4"/>
+    <text x="44" y="178" font-size="9" font-weight="700" fill="#AA8365" letter-spacing="0.4">KEY RESULT</text>
+    <text x="44" y="200" font-size="13" font-weight="600" fill="#10100F">Deliver OEA battery MCP</text>
+
+    <!-- NEXT · Objective card 1 (dark header + light body with KRs) -->
+    <rect x="492" y="122" width="440" height="122" fill="#F2F6FC" stroke="#E1EBF8" rx="4"/>
+    <rect x="492" y="122" width="440" height="32" fill="#598BD8" rx="4"/>
+    <rect x="492" y="146" width="440" height="8" fill="#598BD8"/>
+    <text x="504" y="144" font-size="12" font-weight="700" fill="#ffffff">Objective: Deliver OEA battery MCP</text>
+    <text x="504" y="178" font-size="10" font-weight="700" fill="#3B5EBA">Key Results</text>
+    <text x="516" y="198" font-size="11" fill="#574037">•  SigEnergy adapter</text>
+    <text x="516" y="216" font-size="11" fill="#574037">•  AlphaESS adapter</text>
+    <text x="516" y="234" font-size="11" fill="#574037">•  Sungrow adapter</text>
+
+    <!-- NOW · three separate initiative cards (light only) -->
+    <rect x="1002" y="126" width="360" height="34" fill="#F4F6F3" stroke="#CAD4C6" rx="4"/>
+    <text x="1014" y="148" font-size="12" font-weight="600" fill="#10100F">SigEnergy adapter</text>
+    <rect x="1002" y="166" width="360" height="34" fill="#F4F6F3" stroke="#CAD4C6" rx="4"/>
+    <text x="1014" y="188" font-size="12" font-weight="600" fill="#10100F">AlphaESS adapter</text>
+    <rect x="1002" y="206" width="360" height="34" fill="#F4F6F3" stroke="#CAD4C6" rx="4"/>
+    <text x="1014" y="228" font-size="12" font-weight="600" fill="#10100F">Sungrow adapter</text>
+
+    <!-- ============ ROW 2 (y = 258 → 380) ============ -->
+
+    <!-- LATER · KR card 2 -->
+    <rect x="32" y="258" width="430" height="122" fill="#F9F6F3" stroke="#CDBAA4" rx="4"/>
+    <text x="44" y="314" font-size="9" font-weight="700" fill="#AA8365" letter-spacing="0.4">KEY RESULT</text>
+    <text x="44" y="336" font-size="13" font-weight="600" fill="#10100F">Increase speed of integration</text>
+
+    <!-- NEXT · Objective card 2 -->
+    <rect x="492" y="258" width="440" height="122" fill="#F2F6FC" stroke="#E1EBF8" rx="4"/>
+    <rect x="492" y="258" width="440" height="32" fill="#598BD8" rx="4"/>
+    <rect x="492" y="282" width="440" height="8" fill="#598BD8"/>
+    <text x="504" y="280" font-size="12" font-weight="700" fill="#ffffff">Objective: Increase speed of integration</text>
+    <text x="504" y="314" font-size="10" font-weight="700" fill="#3B5EBA">Key Results</text>
+    <text x="516" y="334" font-size="11" fill="#574037">•  Mercedes integration in &lt; 1 month</text>
+    <text x="516" y="352" font-size="11" fill="#574037">•  HUMAX proven in self-service sandbox</text>
+    <text x="516" y="370" font-size="11" fill="#574037">•  Foundation package -90% pseudo-duplication</text>
+
+    <!-- NOW · three separate initiative cards -->
+    <rect x="1002" y="262" width="360" height="34" fill="#F4F6F3" stroke="#CAD4C6" rx="4"/>
+    <text x="1014" y="284" font-size="12" font-weight="600" fill="#10100F">Mercedes integration</text>
+    <rect x="1002" y="302" width="360" height="34" fill="#F4F6F3" stroke="#CAD4C6" rx="4"/>
+    <text x="1014" y="324" font-size="12" font-weight="600" fill="#10100F">HUMAX BYOD</text>
+    <rect x="1002" y="342" width="360" height="34" fill="#F4F6F3" stroke="#CAD4C6" rx="4"/>
+    <text x="1014" y="364" font-size="12" font-weight="600" fill="#10100F">Foundation package improvements</text>
+
+    <!-- Horizontal cascade arrows, mid-row -->
+    <path d="M 462 183 L 488 183" stroke="#8C5C49" stroke-width="1.5" fill="none" marker-end="url(#arrowCascade)"/>
+    <path d="M 932 183 L 998 183" stroke="#8C5C49" stroke-width="1.5" fill="none" marker-end="url(#arrowCascade)"/>
+    <path d="M 462 319 L 488 319" stroke="#8C5C49" stroke-width="1.5" fill="none" marker-end="url(#arrowCascade)"/>
+    <path d="M 932 319 L 998 319" stroke="#8C5C49" stroke-width="1.5" fill="none" marker-end="url(#arrowCascade)"/>
+  </g>
+
 </svg>
+    </div>
+  </div>
 </div>
 </body>
 </html>
