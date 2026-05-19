@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop Pocket Card — How we plan at Flex</title>
+<style>
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164c2_Aspekta-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164c3_Aspekta-500.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164c0_Aspekta-600.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164bf_Aspekta-700.woff2") format("woff2");
+  }
+
+  :root {
+    --envy-50: #F4F6F3;
+    --envy-100: #E5EAE1;
+    --envy-500: #5A7554;
+    --envy-700: #364933;
+    --envy-900: #253123;
+    --merino-50: #F9F6F3;
+    --merino-300: #CDBAA4;
+    --merino-500: #AA8365;
+    --merino-700: #835D4B;
+    --wafer-500: #BE8A75;
+    --wafer-700: #8C5C49;
+    --spindle-50: #F2F6FC;
+    --spindle-500: #598BD8;
+    --spindle-700: #3B5EBA;
+    --cherry: #FF4E4E;
+    --lemon-bg: #FFFBEA;
+    --lemon-bd: #E6CC4F;
+    --text: #10100F;
+    --text-secondary: #574037;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 14px;
+    font-family: 'Aspekta', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--envy-50);
+    color: var(--text);
+    line-height: 1.45;
+    font-size: 15px;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  header {
+    background: var(--envy-900);
+    color: #fff;
+    padding: 16px 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  header .meta {
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+  header a {
+    color: #fff;
+    border-bottom: 1px dotted rgba(255,255,255,0.6);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .section {
+    background: #fff;
+    border: 1px solid var(--envy-100);
+    border-left: 6px solid var(--envy-500);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .section.s1 { border-left-color: var(--cherry); }
+  .section.s2 { border-left-color: var(--cherry); }
+  .section.s3 { border-left-color: var(--merino-500); }
+  .section.s4 { border-left-color: var(--merino-700); }
+  .section.s5 { border-left-color: var(--spindle-500); }
+  .section.s6 { border-left-color: var(--envy-500); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .section-head .num {
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .time {
+    flex-shrink: 0;
+    background: var(--envy-50);
+    border: 1px solid var(--envy-100);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--envy-700);
+  }
+
+  blockquote {
+    margin: 8px 0;
+    padding: 10px 12px;
+    background: var(--merino-50);
+    border-left: 3px solid var(--merino-500);
+    border-radius: 6px;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text);
+  }
+  blockquote.diag {
+    background: #FFF5F5;
+    border-left-color: var(--cherry);
+  }
+
+  .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  ul, ol { padding-left: 20px; margin: 6px 0; }
+  li { margin: 3px 0; }
+  li.dim { color: var(--text-secondary); font-size: 13px; }
+
+  .note {
+    font-size: 13px;
+    color: var(--wafer-700);
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  .principles {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+  }
+  .principles li {
+    padding: 6px 10px;
+    background: var(--envy-50);
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .watchlist {
+    background: var(--lemon-bg);
+    border: 1px solid var(--lemon-bd);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .watchlist h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7A5D0D;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .watchlist ul { padding-left: 18px; margin: 0; }
+  .watchlist li { font-size: 14px; margin: 4px 0; }
+
+  .cut {
+    background: #fff;
+    border: 1px solid var(--wafer-500);
+    border-left: 6px solid var(--cherry);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .cut h3 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--wafer-700);
+  }
+  .cut p { margin: 4px 0; }
+  .cut .keep { color: var(--envy-700); font-weight: 600; }
+  .cut .drop { color: var(--cherry); font-weight: 600; }
+
+  .footer-card {
+    background: var(--envy-900);
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .footer-card h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    opacity: 0.85;
+  }
+  .footer-card a {
+    color: #fff;
+    border-bottom: 1px dotted rgba(255,255,255,0.6);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>How we plan at Flex — Pocket Card</h1>
+    <div class="meta">
+      45 min · Hyde Park · audience views canvas on phones<br>
+      <a href="https://alexbeevers91.github.io/planning-proposal/">alexbeevers91.github.io/planning-proposal</a>
+    </div>
+  </header>
+
+  <!-- 1 -->
+  <div class="section s1">
+    <div class="section-head">
+      <h2><span class="num">1</span>Opening statement</h2>
+      <span class="time">2 min</span>
+    </div>
+    <blockquote>"We've been top-down through SaaS. That mode has run its course. We want to move away from that, towards more autonomous planning."</blockquote>
+    <p class="note">Land it directly. Don't soften. Set the test as the frame.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="section s2">
+    <div class="section-head">
+      <h2><span class="num">2</span>Diagnostic</h2>
+      <span class="time">8 min</span>
+    </div>
+    <div class="label">The cruel question (pick one person)</div>
+    <blockquote class="diag">"Peter, what is the optimisation team doing in Q3, Q4 and H1 2027? You've got 60 seconds."</blockquote>
+    <p class="note">Let it land. Don't rescue.</p>
+
+    <div class="label">Then the reframe</div>
+    <blockquote>"This is a cruel exercise but I think it illustrates a problem with our planning. Not the individual — the system isn't allowing us to look forward enough."</blockquote>
+    <blockquote>"We've been myopically focused on SaaS goals because it's so important, but I don't think we've done much thinking about what next. And historically we have this pattern of only planning Q3 at the end of Q2 — or even at the beginning of Q3."</blockquote>
+    <blockquote>"A good barometer for how well we're planning is that. You should be able to answer those questions with an appropriate level of detail and confidence — both weaken the further out you go, but you should be able to answer at all."</blockquote>
+  </div>
+
+  <!-- 3 -->
+  <div class="section s3">
+    <div class="section-head">
+      <h2><span class="num">3</span>Who are we planning for?</h2>
+      <span class="time">8 min</span>
+    </div>
+    <blockquote>"Who needs clarity on our plans, and why?"</blockquote>
+    <p class="note">Take suggestions, capture on a card. Likely: exec, engineers, prospects, partnerships, clients, the wider squad.</p>
+
+    <blockquote>"What do these personas need in terms of time horizon and clarity? And what are we prepared to give them?"</blockquote>
+
+    <div class="label">Seed if room is quiet</div>
+    <ul>
+      <li class="dim">Exec — 12-month rough direction, <em>not</em> a feature factory</li>
+      <li class="dim">Engineer — concrete initiatives + epics for next quarter</li>
+      <li class="dim">Prospects — directional roadmap, no dates</li>
+      <li class="dim">Partnerships — where they fit in our 6-month outcomes</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="section s4">
+    <div class="section-head">
+      <h2><span class="num">4</span>The challenge</h2>
+      <span class="time">5 min</span>
+    </div>
+    <blockquote>"We need different planning artefacts to describe different time horizons, different levels of detail, and different levels of confidence — updated at a sensible cadence."</blockquote>
+    <blockquote>"Our objective: be able to describe 3, 6, and 12-month versions of our plans at the epic → initiative → opportunity level."</blockquote>
+
+    <div class="label">Four principles</div>
+    <ul class="principles">
+      <li>Outcomes, not outputs</li>
+      <li>Quarterly refresh cadence</li>
+      <li>Documented</li>
+      <li>Visible</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="section s5">
+    <div class="section-head">
+      <h2><span class="num">5</span>Share the canvas</h2>
+      <span class="time">12 min</span>
+    </div>
+    <p class="note">Get phones up. <a href="https://alexbeevers91.github.io/planning-proposal/">alexbeevers91.github.io/planning-proposal</a></p>
+    <blockquote>"The job isn't to agree here. It's to find where it breaks."</blockquote>
+
+    <div class="label">5a · OKRs as the foundation</div>
+    <blockquote>"OKRs are well understood and simple. They promote outcome-based, autonomous planning. OKR trees flow top-down and bottom-up. Each level's Key Result becomes the next level's Objective."</blockquote>
+
+    <div class="label">5b · LATER</div>
+    <blockquote>"12-month view with the leadership team. High-level business goals and direction, supported by product opportunity KRs. Little detail, little confidence. Direction, not commitment."</blockquote>
+
+    <div class="label">5c · NEXT</div>
+    <blockquote>"KRs from the 12-month view become team-level objectives. Half-yearly OKRs — measurable, team-specific. Owned by PM, SEM, TL."</blockquote>
+
+    <div class="label">5d · NOW</div>
+    <blockquote>"KRs from above become one or more initiatives for the team. Continuously refined, described in detail. Constant understanding of next-quarter work. No planning industry."</blockquote>
+
+    <div class="label">5e · Refresh cadence</div>
+    <blockquote>"Refresh NEXT and LATER quarterly, in the <strong>middle</strong> of the quarter. Extend the windows by a quarter each time — always ahead of the game. Significant events trigger re-plan: event-driven when necessary."</blockquote>
+
+    <div class="label">5f · Worked example</div>
+    <p class="note">Direct them to the OEM Team OKR Tree at the bottom of the canvas. Trace one cascade aloud: <strong>Grow our OEM moat</strong> → KR: <strong>Deliver OEA battery MCP</strong> → becomes NEXT Objective → KRs SigEnergy / AlphaESS / Sungrow → each becomes a NOW initiative.</p>
+  </div>
+
+  <!-- 6 -->
+  <div class="section s6">
+    <div class="section-head">
+      <h2><span class="num">6</span>Questions &amp; discussion</h2>
+      <span class="time">8 min</span>
+    </div>
+    <blockquote>"Open the room. Where does this break?"</blockquote>
+
+    <div class="label">Seed if silence</div>
+    <ul>
+      <li>Is this too much every quarter? Are we replacing top-down with heavy process?</li>
+      <li>What does a good Key Result look like at each level?</li>
+      <li>Who owns making the artefacts visible — and where do they live?</li>
+      <li>How does discovery feed in? It's a parallel process — does it work?</li>
+    </ul>
+    <p class="note">Capture parked items. Don't solve in the room.</p>
+
+    <div class="label">Close</div>
+    <blockquote>"Here's what I heard. Here's what I'll bring back as v1.1 by [date]. Anything I've missed?"</blockquote>
+  </div>
+
+  <!-- Watch list -->
+  <div class="watchlist">
+    <h3>⚡ Facilitation watch-list</h3>
+    <ul>
+      <li>Don't defend the model — <strong>gather, not sell</strong></li>
+      <li>60 sec on Peter's question, no exceptions</li>
+      <li>Watch the quietest voice (often EM or TL)</li>
+      <li>If the room goes meta on process, bring it back to a specific lane</li>
+      <li>Capture: phone recording + index cards</li>
+    </ul>
+  </div>
+
+  <!-- If you run out of time -->
+  <div class="cut">
+    <h3>If you run out of time</h3>
+    <p><span class="drop">Cut:</span> persona deep-dive (3b), worked example walk (5f)</p>
+    <p><span class="keep">Never cut:</span> the diagnostic (2), the "too heavy?" question (6)</p>
+    <p><span class="keep">Must land:</span> OKR cascade premise · v1.1 date · named owner</p>
+  </div>
+
+  <!-- After workshop -->
+  <div class="footer-card">
+    <h3>After the workshop · within 24h</h3>
+    Post in Flex Slack:
+    <ul>
+      <li>1-paragraph summary of what landed</li>
+      <li>Parked open questions + owners</li>
+      <li>v1.1 date</li>
+      <li>One decision you want leads to confirm by reply</li>
+    </ul>
+  </div>
+
+  <div style="text-align:center;font-size:11px;color:var(--wafer-700);margin:14px 0 4px;">
+    Pocket card · screenshot any section
+  </div>
+</div>
+</body>
+</html>
