@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<title>How Flex Plans - Workshop Diagram</title>
+<style>
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164c2_Aspekta-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164c3_Aspekta-500.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164c0_Aspekta-600.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: 'Aspekta';
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: url("https://cdn.prod.website-files.com/68ad7ea636513871784163e4/68ad7ea636513871784164bf_Aspekta-700.woff2") format("woff2");
+  }
+
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: 'Aspekta', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    background: #F4F6F3;
+    color: #10100F;
+  }
+  .canvas {
+    max-width: 1480px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(36, 49, 35, 0.08);
+    padding: 20px;
+    border: 1px solid #E5EAE1;
+  }
+  svg { width: 100%; height: auto; display: block; }
+  text { font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="canvas">
+<svg viewBox="0 0 1480 1110" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="laterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#AA8365" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#AA8365" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="nextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#598BD8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#598BD8" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ============ TITLE ============ -->
+  <text x="40" y="48" font-size="28" font-weight="700" fill="#10100F" letter-spacing="-0.5">How we plan at Flex</text>
+  <text x="40" y="76" font-size="13" fill="#574037">Each bar shows how far ahead we can articulate work, at decreasing detail. All bars start at today.</text>
+  <text x="40" y="96" font-size="13" font-style="italic" fill="#8C5C49"><tspan font-weight="600" fill="#FF4E4E">Today's test:</tspan> does this give every team enough forward visibility, and is it light-touch enough to sustain?</text>
+
+  <!-- ============ DETAIL LEGEND (top right) ============ -->
+  <g transform="translate(1170, 28)">
+    <rect x="0" y="0" width="270" height="92" fill="#F9F6F3" stroke="#CDBAA4" rx="6"/>
+    <text x="12" y="18" font-size="9" font-weight="700" fill="#835D4B" letter-spacing="0.5">DETAIL DECREASES WITH HORIZON</text>
+
+    <text x="12" y="38" font-size="11" font-weight="600" fill="#10100F">NOW</text>
+    <rect x="54" y="29" width="90" height="10" fill="#5A7554" rx="2"/>
+    <text x="152" y="38" font-size="10" fill="#574037">Detailed · in Jira</text>
+
+    <text x="12" y="58" font-size="11" font-weight="600" fill="#10100F">NEXT</text>
+    <rect x="54" y="49" width="45" height="10" fill="#598BD8" rx="2"/>
+    <rect x="99" y="49" width="45" height="10" fill="#598BD8" opacity="0.55" rx="2"/>
+    <text x="152" y="58" font-size="10" fill="#574037">Objective-level</text>
+
+    <text x="12" y="78" font-size="11" font-weight="600" fill="#10100F">LATER</text>
+    <rect x="54" y="69" width="22" height="10" fill="#AA8365" rx="2"/>
+    <rect x="76" y="69" width="68" height="10" fill="#AA8365" opacity="0.45" rx="2"/>
+    <text x="152" y="78" font-size="10" fill="#574037">Goal-level</text>
+  </g>
+
+  <!-- ============ TIMELINE AXIS ============ -->
+  <g transform="translate(0, 150)">
+    <!-- quarter labels -->
+    <text x="315" y="14" font-size="12" font-weight="600" fill="#10100F" text-anchor="middle">Q2 2026</text>
+    <text x="545" y="14" font-size="12" font-weight="600" fill="#10100F" text-anchor="middle">Q3 2026</text>
+    <text x="775" y="14" font-size="12" font-weight="600" fill="#10100F" text-anchor="middle">Q4 2026</text>
+    <text x="1005" y="14" font-size="12" font-weight="600" fill="#10100F" text-anchor="middle">Q1 2027</text>
+    <text x="1235" y="14" font-size="12" font-weight="600" fill="#10100F" text-anchor="middle">Q2 2027</text>
+
+    <!-- axis line -->
+    <line x1="200" y1="28" x2="1350" y2="28" stroke="#10100F" stroke-width="1.5"/>
+
+    <!-- quarter dividers -->
+    <line x1="200" y1="22" x2="200" y2="34" stroke="#10100F" stroke-width="1.5"/>
+    <line x1="430" y1="22" x2="430" y2="34" stroke="#10100F" stroke-width="1.5"/>
+    <line x1="660" y1="22" x2="660" y2="34" stroke="#10100F" stroke-width="1.5"/>
+    <line x1="890" y1="22" x2="890" y2="34" stroke="#10100F" stroke-width="1.5"/>
+    <line x1="1120" y1="22" x2="1120" y2="34" stroke="#10100F" stroke-width="1.5"/>
+    <line x1="1350" y1="22" x2="1350" y2="34" stroke="#10100F" stroke-width="1.5"/>
+
+    <!-- today red dot on axis -->
+    <circle cx="315" cy="28" r="5" fill="#FF4E4E"/>
+
+    <!-- today label, inline to the right of the line, just below axis -->
+    <text x="324" y="50" font-size="10" font-weight="700" fill="#FF4E4E">TODAY · May 2026</text>
+
+    <!-- today dashed line going down through lanes -->
+    <line x1="315" y1="34" x2="315" y2="610" stroke="#FF4E4E" stroke-width="1.5" stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- ============ LANE: LATER ============ -->
+  <g transform="translate(0, 240)">
+    <rect x="40" y="0" width="1410" height="160" fill="#F9F6F3" stroke="#EEE8DF" rx="8"/>
+
+    <text x="58" y="32" font-size="15" font-weight="700" fill="#10100F">LATER</text>
+    <text x="58" y="52" font-size="12" fill="#835D4B">Business goals + opportunities</text>
+    <text x="58" y="68" font-size="10" font-style="italic" fill="#AA8365">12-month horizon</text>
+
+    <!-- single bar: today (315) → today+12mo (1235) -->
+    <rect x="315" y="26" width="920" height="40" fill="url(#laterGrad)" rx="6"/>
+    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Stack-ranked outcome-focused business goals + supporting business opportunities</text>
+
+    <!-- caption below bar -->
+    <text x="315" y="82" font-size="10" font-style="italic" fill="#AA8365">12 months ahead · SLT-maintained · the strategic backdrop</text>
+
+    <!-- annotations -->
+    <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Flex SLT (Michael, David, Sarah) + exec</text>
+    <text x="335" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Refresh:</tspan> Quarterly · plus event-driven (client win/loss, exec target shift, major market events)</text>
+    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> RICE-scored stack rank · with supporting opportunities under each goal</text>
+
+    <text x="920" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Audience:</tspan> Flex product + tech leads</text>
+    <text x="920" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Destination:</tspan> <tspan fill="#AA8365" font-style="italic">[TBD]</tspan></text>
+  </g>
+
+  <!-- ============ LANE: NEXT ============ -->
+  <g transform="translate(0, 420)">
+    <rect x="40" y="0" width="1410" height="160" fill="#F2F6FC" stroke="#E1EBF8" rx="8"/>
+
+    <text x="58" y="32" font-size="15" font-weight="700" fill="#10100F">NEXT</text>
+    <text x="58" y="52" font-size="12" fill="#3B5EBA">Product opportunities</text>
+    <text x="58" y="68" font-size="10" font-style="italic" fill="#4471CC">6-month horizon</text>
+
+    <!-- bar: today (315) → today+6mo (775) -->
+    <rect x="315" y="26" width="460" height="40" fill="url(#nextGrad)" rx="6"/>
+    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Outcomes &amp; objectives to pursue · 1-6 months</text>
+
+    <!-- caption below bar -->
+    <text x="315" y="82" font-size="10" font-style="italic" fill="#4471CC">What we'll move · not specific solutions · inner 3 months already detail-planned in NOW</text>
+
+    <!-- annotations -->
+    <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Team (PM + EM + TL), aligned with Flex SLT</text>
+    <text x="335" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Refresh:</tspan> Once per quarter · in the quarter before delivery starts</text>
+    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Title + objective + success condition</text>
+
+    <text x="920" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Audience:</tspan> Flex squad</text>
+    <text x="920" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Destination:</tspan> <tspan fill="#8C5C49" font-style="italic">[TBD]</tspan></text>
+  </g>
+
+  <!-- ============ LANE: NOW ============ -->
+  <g transform="translate(0, 600)">
+    <rect x="40" y="0" width="1410" height="160" fill="#F4F6F3" stroke="#E5EAE1" rx="8"/>
+
+    <text x="58" y="32" font-size="15" font-weight="700" fill="#10100F">NOW</text>
+    <text x="58" y="52" font-size="12" fill="#445C3F">Active delivery</text>
+    <text x="58" y="68" font-size="10" font-style="italic" fill="#5A7554">Rolling 3-month detail</text>
+
+    <!-- bar: today (315) → today+3mo (545) -->
+    <rect x="315" y="26" width="230" height="40" fill="#5A7554" rx="6"/>
+    <text x="335" y="50" font-size="13" font-weight="600" fill="#ffffff">Delivery in flight &amp; queued</text>
+
+    <!-- caption below bar -->
+    <text x="315" y="82" font-size="10" font-style="italic" fill="#5A7554">3 months ahead in detail · the rolling window already reaches into Q3</text>
+
+    <!-- annotations -->
+    <text x="335" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Owner:</tspan> Teams</text>
+    <text x="335" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Refresh:</tspan> Continuously · initiatives complete, slip, get re-sized, or are re-prioritised</text>
+    <text x="335" y="144" font-size="10" fill="#574037"><tspan font-weight="700">Format:</tspan> Jira initiatives + epics. Each describes which outcome / needle it moves.</text>
+
+    <text x="920" y="108" font-size="10" fill="#574037"><tspan font-weight="700">Audience:</tspan> Team</text>
+    <text x="920" y="126" font-size="10" fill="#574037"><tspan font-weight="700">Destination:</tspan> Jira</text>
+  </g>
+
+  <!-- ============ ANATOMY OF A QUARTER PANEL ============ -->
+  <g transform="translate(40, 780)">
+    <rect x="0" y="0" width="1410" height="140" fill="#FFFFFF" stroke="#CAD4C6" rx="8"/>
+    <text x="20" y="22" font-size="10" font-weight="700" fill="#445C3F" letter-spacing="0.6">ANATOMY OF A QUARTER · ONE PLANNING RHYTHM, REPEATS EVERY QUARTER</text>
+
+    <!-- Column 1: NOW - throughout the quarter -->
+    <g transform="translate(20, 40)">
+      <rect x="-4" y="0" width="6" height="92" fill="#5A7554" rx="2"/>
+      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Throughout the quarter, the team:</text>
+      <text x="14" y="40" font-size="11" font-weight="700" fill="#5A7554">Plans the next quarter in detail</text>
+      <text x="14" y="58" font-size="10" fill="#574037">Refines top NEXT items into Jira initiatives</text>
+      <text x="14" y="74" font-size="10" fill="#574037">+ epics (extending the NOW window).</text>
+      <text x="14" y="92" font-size="10" font-style="italic" fill="#5A7554">No planning industry. No all-hands replanning.</text>
+    </g>
+
+    <!-- Column 2: NEXT - mid-quarter -->
+    <g transform="translate(490, 40)">
+      <rect x="-4" y="0" width="6" height="92" fill="#598BD8" rx="2"/>
+      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Mid-quarter, (PM + EM + TL) + SLT:</text>
+      <text x="14" y="40" font-size="11" font-weight="700" fill="#598BD8">Refreshes the product opportunities</text>
+      <text x="14" y="58" font-size="10" fill="#574037">Extends the window by a quarter so NEXT</text>
+      <text x="14" y="74" font-size="10" fill="#574037">always covers the next 6 months.</text>
+      <text x="14" y="92" font-size="10" font-style="italic" fill="#3B5EBA">Routine refresh, articulation, sharing of objectives.</text>
+    </g>
+
+    <!-- Column 3: LATER - mid-quarter SLT -->
+    <g transform="translate(960, 40)">
+      <rect x="-4" y="0" width="6" height="92" fill="#AA8365" rx="2"/>
+      <text x="14" y="14" font-size="11" font-weight="700" fill="#10100F">Mid-quarter, Flex SLT:</text>
+      <text x="14" y="40" font-size="11" font-weight="700" fill="#AA8365">Re-scores goals + top opportunities</text>
+      <text x="14" y="58" font-size="10" fill="#574037">Updates the 12-month RICE stack rank +</text>
+      <text x="14" y="74" font-size="10" fill="#574037">refreshes SLT bets · responds to wins/losses.</text>
+      <text x="14" y="92" font-size="10" font-style="italic" fill="#835D4B">Lightweight check-in · feeds next quarter's cascade.</text>
+    </g>
+  </g>
+
+  <!-- ============ BOTTOM PANELS ============ -->
+  <g transform="translate(0, 940)">
+
+    <!-- From / To -->
+    <g transform="translate(40, 0)">
+      <rect x="0" y="0" width="460" height="160" fill="#F9F6F3" stroke="#CDBAA4" rx="8"/>
+      <text x="18" y="22" font-size="10" font-weight="700" fill="#835D4B" letter-spacing="0.5">FROM H1, WE'RE MOVING AWAY FROM</text>
+      <text x="18" y="44" font-size="11" fill="#10100F">• Top-down, deadline-driven planning blocks</text>
+      <text x="18" y="62" font-size="11" fill="#10100F">• "What's happening in Q3?" answered only at end of Q2</text>
+      <text x="18" y="80" font-size="11" fill="#10100F">• Plans living in leaders' heads, not shared artefacts</text>
+
+      <line x1="18" y1="96" x2="442" y2="96" stroke="#CDBAA4"/>
+
+      <text x="18" y="116" font-size="10" font-weight="700" fill="#445C3F" letter-spacing="0.5">…AND TOWARDS</text>
+      <text x="18" y="138" font-size="11" fill="#10100F">• Teams owning the plan for their domain</text>
+      <text x="18" y="156" font-size="11" fill="#10100F">• Rolling, continuous refresh - not annual events</text>
+    </g>
+
+    <!-- Open questions -->
+    <g transform="translate(520, 0)">
+      <rect x="0" y="0" width="460" height="160" fill="#FFFBEA" stroke="#E6CC4F" rx="8"/>
+      <text x="18" y="22" font-size="10" font-weight="700" fill="#7A5D0D" letter-spacing="0.5">OPEN QUESTIONS FOR THE ROOM</text>
+      <text x="18" y="42" font-size="11" fill="#10100F">• What info must each level capture? (outcomes, objectives, needle moved…)</text>
+      <text x="18" y="58" font-size="11" fill="#10100F">• Who needs access to the roadmap, why, and at what level of detail?</text>
+      <text x="18" y="74" font-size="11" fill="#10100F">• Where do Next-level plans live so anyone can find them?</text>
+      <text x="18" y="90" font-size="11" fill="#10100F">• What triggers refresh - calendar or event?</text>
+      <text x="18" y="106" font-size="11" fill="#10100F">• How does discovery feed into goals + opportunities? <tspan font-style="italic" fill="#8C5C49">(parallel process)</tspan></text>
+      <text x="18" y="122" font-size="11" fill="#10100F">• Is this too much every quarter? Are we replacing top-down with heavy process?</text>
+      <text x="18" y="148" font-size="10" font-style="italic" fill="#7A5D0D">Surface today. Solve offline.</text>
+    </g>
+
+    <!-- Out of scope -->
+    <g transform="translate(1000, 0)">
+      <rect x="0" y="0" width="440" height="160" fill="#FFFFFF" stroke="#CAD4C6" rx="8"/>
+      <text x="18" y="22" font-size="10" font-weight="700" fill="#445C3F" letter-spacing="0.5">NOT ON THIS CANVAS</text>
+      <text x="18" y="44" font-size="11" fill="#10100F">• Aspirational 3-5 year vision <tspan font-style="italic" fill="#8C5C49">(separate, TBD)</tspan></text>
+      <text x="18" y="62" font-size="11" fill="#10100F">• Discovery roadmap <tspan font-style="italic" fill="#8C5C49">(parallel process, parked)</tspan></text>
+      <text x="18" y="80" font-size="11" fill="#10100F">• Detailed team rituals <tspan font-style="italic" fill="#8C5C49">(the </tspan><tspan font-style="italic" font-weight="600" fill="#8C5C49">how</tspan><tspan font-style="italic" fill="#8C5C49">, once </tspan><tspan font-style="italic" font-weight="600" fill="#8C5C49">what</tspan><tspan font-style="italic" fill="#8C5C49"> is agreed)</tspan></text>
+
+      <line x1="18" y1="98" x2="422" y2="98" stroke="#E5EAE1"/>
+
+      <text x="18" y="120" font-size="10" font-style="italic" fill="#8C5C49">Nested visibility horizons.</text>
+      <text x="18" y="136" font-size="10" font-style="italic" fill="#8C5C49">NOW ⊂ NEXT ⊂ LATER. All start at today.</text>
+      <text x="18" y="152" font-size="10" font-style="italic" fill="#8C5C49">Detail decreases outward.</text>
+    </g>
+
+  </g>
+
+</svg>
+</div>
+</body>
+</html>
